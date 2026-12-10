@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"tertiary-container":"#007952","primary-fixed-dim":"#80d5cb","on-tertiary-container":"#99ffcd","on-secondary-fixed-variant":"#004395","on-tertiary-fixed":"#002113","on-secondary":"#ffffff","inverse-primary":"#80d5cb","outline":"#6e7977","surface-container":"#e5eeff","on-surface":"#0b1c30","on-tertiary":"#ffffff","on-surface-variant":"#3e4947","on-error":"#ffffff","tertiary-fixed":"#6ffbbe","on-primary":"#ffffff","primary-container":"#0f766e","on-primary-container":"#a3faef","on-background":"#0b1c30","secondary":"#0058be","secondary-fixed":"#d8e2ff","surface-bright":"#f8f9ff","on-tertiary-fixed-variant":"#005236","on-secondary-fixed":"#001a42","tertiary":"#005e3f","inverse-surface":"#213145","surface-container-high":"#dce9ff","secondary-container":"#2170e4","primary":"#005c55","background":"#f8f9ff","surface-tint":"#006a63","primary-fixed":"#9cf2e8","on-error-container":"#93000a","error-container":"#ffdad6","surface-variant":"#d3e4fe","surface-container-lowest":"#ffffff","surface-container-highest":"#d3e4fe","secondary-fixed-dim":"#adc6ff","on-secondary-container":"#fefcff","surface-container-low":"#eff4ff","on-primary-fixed":"#00201d","tertiary-fixed-dim":"#4edea3","outline-variant":"#bdc9c6","surface-dim":"#cbdbf5","inverse-on-surface":"#eaf1ff","on-primary-fixed-variant":"#00504a","error":"#ba1a1a","surface":"#f8f9ff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"gutter":"1.5rem","space-lg":"1.5rem","space-xl":"2rem","margin":"2rem","space-sm":"0.5rem","space-xs":"0.25rem","space-md":"1rem"},"fontFamily":{"title-md":["Inter"],"body-md":["Inter"],"headline-sm":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"label-lg":["Inter"],"headline-md":["Plus Jakarta Sans"],"label-sm":["Inter"],"body-lg":["Inter"],"headline-lg":["Plus Jakarta Sans"],"body-sm":["Inter"],"label-md":["Inter"]},"fontSize":{"title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"headline-sm":["18px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"500"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"16px","letterSpacing":"0.04em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"500"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-60 bg-surface-container-lowest border-r border-outline-variant z-50 hidden lg:flex flex-col py-space-lg"><div class="px-space-lg mb-space-xl flex items-center gap-space-sm"><img alt="Ledgerly Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATMTMGmh4xSReCyctcRD-devFxmTRCGfr3mdICVvwUrJjBofUZiiGz_p4WEMseJy8diQ0D6yFt_t683RQ36l3Xjjf39spdIdVMu7LaiCplXa-chbbezaqicxnFRhPa-nGMioKv7ib3snsdsZyNVWz1sQf1DA6Ap3M0VF-6GSuX49599mPKG6KatqO_uc-sRN2IR6Rys_EOYnHcBwJMTagbs9xIIJXhBQ7XfE6X55M"/><span class="font-headline-sm text-headline-sm text-on-surface">Ledgerly</span></div><nav class="flex-1 px-space-md space-y-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg"><a class="flex items-center px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">dashboard</span>Dashboard</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="accounts" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">account_balance</span>Accounts</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="categories" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">category</span>Categories</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="transactions" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">receipt_long</span>Transactions</a><a aria-current="page" class="flex items-center px-space-md py-space-sm transition-colors bg-primary-container text-on-primary-container font-semibold rounded-lg" data-path="budgets" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">savings</span>Budgets</a></nav></aside><div class="lg:pl-60"><header class="fixed top-0 left-0 lg:left-60 right-0 h-16 bg-surface-container-lowest border-b border-outline-variant z-40 px-space-lg flex items-center justify-between"><div class="flex items-center gap-space-sm"><button class="lg:hidden p-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined">menu</span></button><div class="flex items-center gap-space-sm lg:hidden"><img alt="Ledgerly Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATMTMGmh4xSReCyctcRD-devFxmTRCGfr3mdICVvwUrJjBofUZiiGz_p4WEMseJy8diQ0D6yFt_t683RQ36l3Xjjf39spdIdVMu7LaiCplXa-chbbezaqicxnFRhPa-nGMioKv7ib3snsdsZyNVWz1sQf1DA6Ap3M0VF-6GSuX49599mPKG6KatqO_uc-sRN2IR6Rys_EOYnHcBwJMTagbs9xIIJXhBQ7XfE6X55M"/><span class="font-headline-sm text-headline-sm text-on-surface">Ledgerly</span></div></div><div class="flex items-center gap-space-md"><button class="hidden sm:flex items-center gap-space-xs px-space-md py-space-sm rounded-lg border border-outline-variant bg-surface-container-lowest font-label-lg text-label-lg text-on-surface hover:bg-surface-container-low transition-colors" type="button"><span class="material-symbols-outlined text-[18px] text-on-surface-variant">calendar_today</span><span>March 2026</span><span class="material-symbols-outlined text-[18px] text-on-surface-variant">expand_more</span></button><button class="flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container hover:text-on-primary-container transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">add</span><span>Add Transaction</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface min-h-screen w-full px-space-md lg:px-margin"><div class="flex flex-col w-full gap-space-xl py-space-lg">
+<!-- Monthly Overview Strip -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-stretch">
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between gap-space-lg">
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">01 / Monthly Overview</span>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-1">March 2026 Budget</h2>
+</div>
+<div class="flex items-center gap-space-sm bg-surface-container-low px-space-md py-space-xs rounded-full">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-label-md text-label-md text-on-surface">74.2% Utilized</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md">
+<div class="bg-surface-container-low rounded-xl p-space-md">
+<span class="font-label-md text-label-md text-on-surface-variant block">Total Monthly Budget</span>
+<span class="font-headline-lg text-headline-lg text-on-surface tabular-nums mt-1 block" id="overview-total-budget">$2,650.00</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-md">
+<span class="font-label-md text-label-md text-on-surface-variant block">Total Actual Spending</span>
+<span class="font-headline-lg text-headline-lg text-on-surface tabular-nums mt-1 block" id="overview-total-spent">$1,965.00</span>
+</div>
+<div class="bg-tertiary-fixed/40 rounded-xl p-space-md">
+<span class="font-label-md text-label-md text-on-tertiary-fixed-variant block">Total Remaining</span>
+<span class="font-headline-lg text-headline-lg text-on-tertiary-fixed tabular-nums mt-1 block" id="overview-total-remaining">$685.00</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Overall Monthly Progress</span>
+<span class="font-label-lg text-label-lg text-on-surface tabular-nums" id="overview-progress-label">74.2% of $2,650.00</span>
+</div>
+<div class="w-full h-3 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all duration-500" id="overview-progress-bar" style="width: 74.2%;"></div>
+</div>
+</div>
+</div>
+<!-- Visual Allocation Summary Card -->
+<div class="lg:col-span-4 bg-primary text-on-primary rounded-xl p-space-lg shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-start justify-between relative z-10">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-primary-container">Pacing Insight</span>
+<h3 class="font-headline-sm text-headline-sm text-on-primary mt-1">On Track for March</h3>
+</div>
+<span class="material-symbols-outlined text-on-primary-container text-[24px]">insights</span>
+</div>
+<div class="flex items-center gap-space-lg my-space-md relative z-10">
+<svg class="w-20 h-20 shrink-0 -rotate-90" viewbox="0 0 36 36">
+<circle class="text-primary-container" cx="18" cy="18" fill="none" r="15.915" stroke="currentColor" stroke-width="3"></circle>
+<circle class="text-primary-fixed transition-all duration-500" cx="18" cy="18" fill="none" id="overview-ring" r="15.915" stroke="currentColor" stroke-dasharray="74.2, 100" stroke-linecap="round" stroke-width="3"></circle>
+</svg>
+<div class="min-w-0">
+<p class="font-body-md text-body-md text-on-primary-container">5 of 7 categories are within or near their monthly limits.</p>
+<p class="font-label-md text-label-md text-primary-fixed mt-1">Entertainment needs attention</p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-sm bg-primary-container/50 rounded-lg px-space-md py-space-sm relative z-10">
+<span class="font-label-md text-label-md text-on-primary-container">Daily Safe Spend</span>
+<span class="font-title-md text-title-md text-on-primary tabular-nums">$62.27 / day</span>
+</div>
+</div>
+</section>
+<!-- Budget Form & List Split Layout -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<!-- Budget Form Card -->
+<div class="lg:col-span-4 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="mb-space-lg">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">02 / Configure</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">Set Category Budget</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Assign or update a monthly spending limit.</p>
+</div>
+<form class="flex flex-col gap-space-md" id="budget-form">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface" for="budget-category">Category</label>
+<div class="relative">
+<select class="w-full h-11 px-space-md rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md appearance-none focus:outline-none" id="budget-category" required="">
+<option value="Groceries">Groceries</option>
+<option value="Dining Out">Dining Out</option>
+<option value="Entertainment">Entertainment</option>
+<option value="Utilities">Utilities</option>
+<option value="Transportation">Transportation</option>
+<option value="Healthcare">Healthcare</option>
+<option value="Shopping">Shopping</option>
+<option value="Subscriptions">Subscriptions</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface" for="budget-month">Month</label>
+<input class="w-full h-11 px-space-md rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none" id="budget-month" required="" type="month" value="2026-03"/>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface" for="budget-limit">Budget Limit</label>
+<div class="relative flex items-center">
+<span class="absolute left-3.5 font-label-lg text-label-lg text-on-surface-variant">$</span>
+<input class="w-full h-11 pl-8 pr-space-md rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md tabular-nums focus:outline-none" id="budget-limit" min="1" placeholder="600" required="" step="1" type="number"/>
+</div>
+</div>
+<button class="mt-space-sm w-full h-11 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container hover:text-on-primary-container transition-colors flex items-center justify-center gap-space-xs shadow-sm" type="submit">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span>Set Budget</span>
+</button>
+</form>
+</div>
+<!-- Budget List Table Card -->
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm overflow-hidden">
+<div class="flex flex-wrap items-center justify-between gap-space-md mb-space-lg">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">03 / Breakdown</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">Category Budgets</h3>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-1 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md">Within Budget</span>
+<span class="inline-flex items-center gap-1.5 px-space-sm py-1 rounded-lg bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md">Near Limit</span>
+<span class="inline-flex items-center gap-1.5 px-space-sm py-1 rounded-lg bg-error-container text-on-error-container font-label-md text-label-md">Over Budget</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant">
+<th class="py-space-sm px-space-md rounded-l-lg font-label-md text-label-md">Category</th>
+<th class="py-space-sm px-space-md font-label-md text-label-md">Month</th>
+<th class="py-space-sm px-space-md font-label-md text-label-md text-right">Limit</th>
+<th class="py-space-sm px-space-md font-label-md text-label-md text-right">Spent</th>
+<th class="py-space-sm px-space-md font-label-md text-label-md text-right">Remaining</th>
+<th class="py-space-sm px-space-md font-label-md text-label-md min-w-[160px]">Progress</th>
+<th class="py-space-sm px-space-md font-label-md text-label-md">Status</th>
+<th class="py-space-sm px-space-md rounded-r-lg font-label-md text-label-md text-right">Actions</th>
+</tr>
+</thead>
+<tbody id="budget-table-body">
+<!-- Populated by JavaScript -->
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</div>
+<script>
+  (function () {
+    const budgets = [
+      { id: 1, category: 'Groceries', icon: 'shopping_cart', month: '2026-03', limit: 600, spent: 410 },
+      { id: 2, category: 'Dining Out', icon: 'restaurant', month: '2026-03', limit: 350, spent: 315 },
+      { id: 3, category: 'Entertainment', icon: 'movie', month: '2026-03', limit: 200, spent: 245 },
+      { id: 4, category: 'Utilities', icon: 'bolt', month: '2026-03', limit: 280, spent: 195 },
+      { id: 5, category: 'Transportation', icon: 'directions_car', month: '2026-03', limit: 320, spent: 270 },
+      { id: 6, category: 'Healthcare', icon: 'medical_services', month: '2026-03', limit: 400, spent: 180 },
+      { id: 7, category: 'Shopping', icon: 'shopping_bag', month: '2026-03', limit: 500, spent: 350 }
+    ];
+
+    const iconMap = {
+      'Groceries': 'shopping_cart',
+      'Dining Out': 'restaurant',
+      'Entertainment': 'movie',
+      'Utilities': 'bolt',
+      'Transportation': 'directions_car',
+      'Healthcare': 'medical_services',
+      'Shopping': 'shopping_bag',
+      'Subscriptions': 'subscriptions'
+    };
+
+    const tbody = document.getElementById('budget-table-body');
+    const form = document.getElementById('budget-form');
+    const categoryInput = document.getElementById('budget-category');
+    const monthInput = document.getElementById('budget-month');
+    const limitInput = document.getElementById('budget-limit');
+
+    function formatCurrency(val) {
+      const absVal = Math.abs(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return val < 0 ? `-$${absVal}` : `$${absVal}`;
+    }
+
+    function formatMonth(ym) {
+      const [y, m] = ym.split('-');
+      const date = new Date(Number(y), Number(m) - 1, 1);
+      return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+    }
+
+    function getStatus(limit, spent) {
+      const pct = limit > 0 ? (spent / limit) * 100 : 0;
+      if (pct > 100) {
+        return {
+          label: 'Over Budget',
+          badgeClass: 'bg-error-container text-on-error-container',
+          barClass: 'bg-error'
+        };
+      } else if (pct >= 80) {
+        return {
+          label: 'Near Limit',
+          badgeClass: 'bg-secondary-fixed text-on-secondary-fixed',
+          barClass: 'bg-secondary'
+        };
+      }
+      return {
+        label: 'Within Budget',
+        badgeClass: 'bg-tertiary-fixed text-on-tertiary-fixed',
+        barClass: 'bg-tertiary'
+      };
+    }
+
+    function updateOverview() {
+      const totalBudget = budgets.reduce((sum, b) => sum + b.limit, 0);
+      const totalSpent = budgets.reduce((sum, b) => sum + b.spent, 0);
+      const totalRemaining = totalBudget - totalSpent;
+      const pct = totalBudget > 0 ? Math.min((totalSpent / totalBudget) * 100, 100) : 0;
+      const rawPct = totalBudget > 0 ? (totalSpent / totalBudget) * 100 : 0;
+
+      document.getElementById('overview-total-budget').textContent = formatCurrency(totalBudget);
+      document.getElementById('overview-total-spent').textContent = formatCurrency(totalSpent);
+      document.getElementById('overview-total-remaining').textContent = formatCurrency(totalRemaining);
+      document.getElementById('overview-progress-label').textContent = `${rawPct.toFixed(1)}% of ${formatCurrency(totalBudget)}`;
+      document.getElementById('overview-progress-bar').style.width = `${pct.toFixed(1)}%`;
+      document.getElementById('overview-ring').setAttribute('stroke-dasharray', `${pct.toFixed(1)}, 100`);
+    }
+
+    function renderTable() {
+      tbody.innerHTML = '';
+      budgets.forEach((b) => {
+        const remaining = b.limit - b.spent;
+        const pct = b.limit > 0 ? (b.spent / b.limit) * 100 : 0;
+        const barWidth = Math.min(pct, 100);
+        const status = getStatus(b.limit, b.spent);
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-surface-container-low/60 transition-colors';
+        tr.innerHTML = `
+          <td class="py-space-md px-space-md">
+            <div class="flex items-center gap-space-sm">
+              <div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0">
+                <span class="material-symbols-outlined text-[18px]">${b.icon || iconMap[b.category] || 'category'}</span>
+              </div>
+              <span class="font-title-md text-title-md text-on-surface">${b.category}</span>
+            </div>
+          </td>
+          <td class="py-space-md px-space-md font-body-md text-body-md text-on-surface-variant whitespace-nowrap">${formatMonth(b.month)}</td>
+          <td class="py-space-md px-space-md font-body-md text-body-md text-on-surface tabular-nums text-right">${formatCurrency(b.limit)}</td>
+          <td class="py-space-md px-space-md font-body-md text-body-md text-on-surface tabular-nums text-right">${formatCurrency(b.spent)}</td>
+          <td class="py-space-md px-space-md font-title-md text-title-md tabular-nums text-right ${remaining < 0 ? 'text-error' : 'text-tertiary'}">${formatCurrency(remaining)}</td>
+          <td class="py-space-md px-space-md">
+            <div class="flex items-center gap-space-sm">
+              <div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+                <div class="h-full ${status.barClass} rounded-full transition-all duration-300" style="width: ${barWidth.toFixed(0)}%;"></div>
+              </div>
+              <span class="font-label-md text-label-md text-on-surface-variant tabular-nums w-10 text-right">${pct.toFixed(0)}%</span>
+            </div>
+          </td>
+          <td class="py-space-md px-space-md whitespace-nowrap">
+            <span class="inline-flex items-center px-space-sm py-1 rounded-lg font-label-md text-label-md ${status.badgeClass}">${status.label}</span>
+          </td>
+          <td class="py-space-md px-space-md text-right whitespace-nowrap">
+            <button type="button" data-edit="${b.id}" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" title="Edit">
+              <span class="material-symbols-outlined text-[18px]">edit</span>
+            </button>
+            <button type="button" data-delete="${b.id}" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors" title="Delete">
+              <span class="material-symbols-outlined text-[18px]">delete</span>
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+      updateOverview();
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const category = categoryInput.value;
+      const month = monthInput.value;
+      const limit = parseFloat(limitInput.value);
+      if (!category || !month || isNaN(limit) || limit <= 0) return;
+
+      const existing = budgets.find((b) => b.category === category && b.month === month);
+      if (existing) {
+        existing.limit = limit;
+      } else {
+        budgets.unshift({
+          id: Date.now(),
+          category,
+          icon: iconMap[category] || 'category',
+          month,
+          limit,
+          spent: 0
+        });
+      }
+      limitInput.value = '';
+      renderTable();
+    });
+
+    tbody.addEventListener('click', function (e) {
+      const editBtn = e.target.closest('[data-edit]');
+      const deleteBtn = e.target.closest('[data-delete]');
+      if (editBtn) {
+        const id = Number(editBtn.getAttribute('data-edit'));
+        const item = budgets.find((b) => b.id === id);
+        if (item) {
+          categoryInput.value = item.category;
+          monthInput.value = item.month;
+          limitInput.value = item.limit;
+          limitInput.focus();
+        }
+      } else if (deleteBtn) {
+        const id = Number(deleteBtn.getAttribute('data-delete'));
+        const idx = budgets.findIndex((b) => b.id === id);
+        if (idx !== -1) {
+          budgets.splice(idx, 1);
+          renderTable();
+        }
+      }
+    });
+
+    renderTable();
+  })();
+</script></main></div></body></html>

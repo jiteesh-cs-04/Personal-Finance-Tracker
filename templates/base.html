@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Personal Finance Tracker{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<aside class="sidebar" id="app-sidebar">
+    <a href="{{ url_for('home') }}" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 17l6-6 4 4 8-8"></path>
+                <path d="M17 7h4v4"></path>
+            </svg>
+        </span>
+        <span class="brand-name">Track Your Money!</span>
+    </a>
+
+    <nav class="nav-menu" aria-label="Main Navigation">
+        <a href="{{ url_for('home') }}" class="nav-item {% if active_page == 'dashboard' %}active{% endif %}" {% if active_page == 'dashboard' %}aria-current="page"{% endif %}>
+            <span class="nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                    <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                </svg>
+            </span>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="{{ url_for('accounts') }}" class="nav-item {% if active_page == 'accounts' %}active{% endif %}" {% if active_page == 'accounts' %}aria-current="page"{% endif %}>
+            <span class="nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 21h18"></path>
+                    <path d="M3 10h18"></path>
+                    <path d="M5 6l7-3 7 3"></path>
+                    <path d="M4 10v11"></path>
+                    <path d="M20 10v11"></path>
+                    <path d="M8 14v3"></path>
+                    <path d="M12 14v3"></path>
+                    <path d="M16 14v3"></path>
+                </svg>
+            </span>
+            <span>Accounts</span>
+        </a>
+
+        <a href="{{ url_for('categories') }}" class="nav-item {% if active_page == 'categories' %}active{% endif %}" {% if active_page == 'categories' %}aria-current="page"{% endif %}>
+            <span class="nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2l4 7H8l4-7z"></path>
+                    <circle cx="17.5" cy="17.5" r="3.5"></circle>
+                    <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                </svg>
+            </span>
+            <span>Categories</span>
+        </a>
+
+        <a href="{{ url_for('transactions') }}" class="nav-item {% if active_page == 'transactions' %}active{% endif %}" {% if active_page == 'transactions' %}aria-current="page"{% endif %}>
+            <span class="nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path>
+                    <path d="M8 7h8"></path>
+                    <path d="M8 11h8"></path>
+                    <path d="M8 15h5"></path>
+                </svg>
+            </span>
+            <span>Transactions</span>
+        </a>
+
+        <a href="{{ url_for('budgets') }}" class="nav-item {% if active_page == 'budgets' %}active{% endif %}" {% if active_page == 'budgets' %}aria-current="page"{% endif %}>
+            <span class="nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M14.5 9.5a3.5 3.5 0 1 0 0 5"></path>
+                    <path d="M9 12h4"></path>
+                </svg>
+            </span>
+            <span>Budgets</span>
+        </a>
+    </nav>
+</aside>
+
+<div class="app-shell-body">
+    <header class="topbar">
+        <div class="topbar-left">
+            <button class="mobile-menu-btn" id="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            <a href="{{ url_for('home') }}" class="mobile-brand">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 17l6-6 4 4 8-8"></path>
+                        <path d="M17 7h4v4"></path>
+                    </svg>
+                </span>
+                <span class="brand-name">Ledgerly</span>
+            </a>
+        </div>
+
+        <div class="topbar-right">
+            {% block header_month %}
+            <form method="GET" action="{{ request.path if active_page in ['dashboard', 'budgets'] else url_for('home') }}" class="month-pill-form">
+                <label class="month-pill" title="Select month">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <input type="month" name="month" value="{{ current_month }}" class="month-input-inline" onchange="this.form.submit()">
+                </label>
+            </form>
+            {% endblock %}
+
+            <a href="{{ url_for('transactions') }}" class="btn btn-primary btn-sm">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <span>Add Transaction</span>
+            </a>
+
+            <div class="avatar-circle" aria-label="Profile">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="page-container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

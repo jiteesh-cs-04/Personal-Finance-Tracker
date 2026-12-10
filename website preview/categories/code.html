@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"tertiary-container":"#007952","primary-fixed-dim":"#80d5cb","on-tertiary-container":"#99ffcd","on-secondary-fixed-variant":"#004395","on-tertiary-fixed":"#002113","on-secondary":"#ffffff","inverse-primary":"#80d5cb","outline":"#6e7977","surface-container":"#e5eeff","on-surface":"#0b1c30","on-tertiary":"#ffffff","on-surface-variant":"#3e4947","on-error":"#ffffff","tertiary-fixed":"#6ffbbe","on-primary":"#ffffff","primary-container":"#0f766e","on-primary-container":"#a3faef","on-background":"#0b1c30","secondary":"#0058be","secondary-fixed":"#d8e2ff","surface-bright":"#f8f9ff","on-tertiary-fixed-variant":"#005236","on-secondary-fixed":"#001a42","tertiary":"#005e3f","inverse-surface":"#213145","surface-container-high":"#dce9ff","secondary-container":"#2170e4","primary":"#005c55","background":"#f8f9ff","surface-tint":"#006a63","primary-fixed":"#9cf2e8","on-error-container":"#93000a","error-container":"#ffdad6","surface-variant":"#d3e4fe","surface-container-lowest":"#ffffff","surface-container-highest":"#d3e4fe","secondary-fixed-dim":"#adc6ff","on-secondary-container":"#fefcff","surface-container-low":"#eff4ff","on-primary-fixed":"#00201d","tertiary-fixed-dim":"#4edea3","outline-variant":"#bdc9c6","surface-dim":"#cbdbf5","inverse-on-surface":"#eaf1ff","on-primary-fixed-variant":"#00504a","error":"#ba1a1a","surface":"#f8f9ff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"gutter":"1.5rem","space-lg":"1.5rem","space-xl":"2rem","margin":"2rem","space-sm":"0.5rem","space-xs":"0.25rem","space-md":"1rem"},"fontFamily":{"title-md":["Inter"],"body-md":["Inter"],"headline-sm":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"label-lg":["Inter"],"headline-md":["Plus Jakarta Sans"],"label-sm":["Inter"],"body-lg":["Inter"],"headline-lg":["Plus Jakarta Sans"],"body-sm":["Inter"],"label-md":["Inter"]},"fontSize":{"title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"headline-sm":["18px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"500"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"16px","letterSpacing":"0.04em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"500"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-60 bg-surface-container-lowest border-r border-outline-variant z-50 hidden lg:flex flex-col py-space-lg"><div class="px-space-lg mb-space-xl flex items-center gap-space-sm"><img alt="Ledgerly Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATMTMGmh4xSReCyctcRD-devFxmTRCGfr3mdICVvwUrJjBofUZiiGz_p4WEMseJy8diQ0D6yFt_t683RQ36l3Xjjf39spdIdVMu7LaiCplXa-chbbezaqicxnFRhPa-nGMioKv7ib3snsdsZyNVWz1sQf1DA6Ap3M0VF-6GSuX49599mPKG6KatqO_uc-sRN2IR6Rys_EOYnHcBwJMTagbs9xIIJXhBQ7XfE6X55M"/><span class="font-headline-sm text-headline-sm text-on-surface">Ledgerly</span></div><nav class="flex-1 px-space-md space-y-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg"><a class="flex items-center px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">dashboard</span>Dashboard</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="accounts" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">account_balance</span>Accounts</a><a aria-current="page" class="flex items-center px-space-md py-space-sm transition-colors bg-primary-container text-on-primary-container font-semibold rounded-lg" data-path="categories" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">category</span>Categories</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="transactions" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">receipt_long</span>Transactions</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="budgets" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">savings</span>Budgets</a></nav></aside><div class="lg:pl-60"><header class="fixed top-0 left-0 lg:left-60 right-0 h-16 bg-surface-container-lowest border-b border-outline-variant z-40 px-space-lg flex items-center justify-between"><div class="flex items-center gap-space-sm"><button class="lg:hidden p-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined">menu</span></button><div class="flex items-center gap-space-sm lg:hidden"><img alt="Ledgerly Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATMTMGmh4xSReCyctcRD-devFxmTRCGfr3mdICVvwUrJjBofUZiiGz_p4WEMseJy8diQ0D6yFt_t683RQ36l3Xjjf39spdIdVMu7LaiCplXa-chbbezaqicxnFRhPa-nGMioKv7ib3snsdsZyNVWz1sQf1DA6Ap3M0VF-6GSuX49599mPKG6KatqO_uc-sRN2IR6Rys_EOYnHcBwJMTagbs9xIIJXhBQ7XfE6X55M"/><span class="font-headline-sm text-headline-sm text-on-surface">Ledgerly</span></div></div><div class="flex items-center gap-space-md"><button class="hidden sm:flex items-center gap-space-xs px-space-md py-space-sm rounded-lg border border-outline-variant bg-surface-container-lowest font-label-lg text-label-lg text-on-surface hover:bg-surface-container-low transition-colors" type="button"><span class="material-symbols-outlined text-[18px] text-on-surface-variant">calendar_today</span><span>March 2026</span><span class="material-symbols-outlined text-[18px] text-on-surface-variant">expand_more</span></button><button class="flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container hover:text-on-primary-container transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">add</span><span>Add Transaction</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface min-h-screen w-full px-space-md lg:px-margin"><div class="flex flex-col w-full">
+<div class="w-full max-w-[1280px] mx-auto py-space-xl flex flex-col gap-space-xl">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary">02 / Taxonomy &amp; Rules</span>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Categories</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Organize your cash flow into clear income streams and expense buckets.</p>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="bg-surface-container-lowest shadow-sm rounded-xl px-space-lg py-space-md flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Income</span>
+<span class="font-headline-sm text-headline-sm text-on-surface tabular-nums" id="stat-income-count">3</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest shadow-sm rounded-xl px-space-lg py-space-md flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[20px]">trending_down</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Expense</span>
+<span class="font-headline-sm text-headline-sm text-on-surface tabular-nums" id="stat-expense-count">7</span>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<div class="lg:col-span-4 flex flex-col gap-space-lg">
+<section class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col gap-space-lg relative overflow-hidden">
+<div class="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-primary-fixed/30 blur-2xl pointer-events-none"></div>
+<div class="flex items-center justify-between relative">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant">Create or Edit</span>
+<h2 class="font-title-md text-title-md text-on-surface" id="form-title">New Category</h2>
+</div>
+<button class="hidden px-space-sm py-space-xs rounded-lg bg-surface-container-low text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high hover:text-on-surface transition-colors" id="cancel-edit-btn" type="button">
+              Cancel
+            </button>
+</div>
+<form class="flex flex-col gap-space-lg relative" id="category-form">
+<input id="edit-category-id" type="hidden" value=""/>
+<div class="flex flex-col gap-space-sm">
+<label class="font-label-lg text-label-lg text-on-surface" for="category-name">Category Name</label>
+<input class="w-full h-10 px-space-md rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all" id="category-name" name="category-name" placeholder="e.g., Groceries" required="" type="text"/>
+</div>
+<div class="flex flex-col gap-space-sm">
+<span class="font-label-lg text-label-lg text-on-surface">Category Type</span>
+<div class="grid grid-cols-2 gap-space-xs p-space-xs rounded-lg bg-surface-container-low">
+<button class="type-segment-btn py-space-sm px-space-md rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-all flex items-center justify-center gap-space-xs" data-type-option="Income" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_downward</span>
+<span>Income</span>
+</button>
+<button class="type-segment-btn py-space-sm px-space-md rounded-lg font-label-lg text-label-lg bg-surface-container-lowest text-on-surface shadow-sm transition-all flex items-center justify-center gap-space-xs" data-type-option="Expense" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_upward</span>
+<span>Expense</span>
+</button>
+</div>
+<input id="category-type" type="hidden" value="Expense"/>
+</div>
+<button class="w-full h-10 px-space-md rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container hover:text-on-primary-container transition-colors flex items-center justify-center gap-space-sm shadow-sm" id="save-category-btn" type="submit">
+<span class="material-symbols-outlined text-[18px]">check</span>
+<span id="save-btn-label">Save Category</span>
+</button>
+</form>
+</section>
+<section class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface">Category Split</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Active Ratio</span>
+</div>
+<div class="flex items-center gap-space-lg">
+<div class="relative w-20 h-20 shrink-0">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 36 36">
+<circle class="text-surface-container-high" cx="18" cy="18" fill="transparent" r="15.915" stroke="currentColor" stroke-width="3.5"></circle>
+<circle class="text-tertiary transition-all duration-500" cx="18" cy="18" fill="transparent" id="split-ring-income" r="15.915" stroke="currentColor" stroke-dasharray="30 70" stroke-linecap="round" stroke-width="3.5"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="font-label-lg text-label-lg text-on-surface tabular-nums" id="split-total-label">10</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-sm flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Income</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface tabular-nums" id="split-income-pct">30%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Expense</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface tabular-nums" id="split-expense-pct">70%</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<section class="lg:col-span-8 bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col gap-space-lg">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-xs p-space-xs rounded-lg bg-surface-container-low w-fit" role="tablist">
+<button class="filter-tab-btn px-space-md py-space-sm rounded-lg font-label-lg text-label-lg bg-surface-container-lowest text-on-surface shadow-sm transition-all" data-filter="All" type="button">
+              All Categories
+            </button>
+<button class="filter-tab-btn px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-all" data-filter="Income" type="button">
+              Income
+            </button>
+<button class="filter-tab-btn px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-all" data-filter="Expense" type="button">
+              Expense
+            </button>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant tabular-nums" id="table-count-label">Showing 10 categories</span>
+</div>
+<div class="w-full overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/70 text-on-surface-variant">
+<th class="py-space-sm px-space-md rounded-l-lg font-label-sm text-label-sm uppercase tracking-wider w-28">ID</th>
+<th class="py-space-sm px-space-md font-label-sm text-label-sm uppercase tracking-wider">Name</th>
+<th class="py-space-sm px-space-md font-label-sm text-label-sm uppercase tracking-wider w-32">Type</th>
+<th class="py-space-sm px-space-md rounded-r-lg font-label-sm text-label-sm uppercase tracking-wider text-right w-28">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md" id="category-table-body">
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</div>
+</div>
+<script>
+  (function () {
+    const initialCategories = [
+      { id: "CAT-001", name: "Salary", type: "Income", dotClass: "bg-tertiary" },
+      { id: "CAT-002", name: "Freelance", type: "Income", dotClass: "bg-tertiary-container" },
+      { id: "CAT-003", name: "Dividends", type: "Income", dotClass: "bg-primary" },
+      { id: "CAT-004", name: "Housing & Rent", type: "Expense", dotClass: "bg-secondary" },
+      { id: "CAT-005", name: "Groceries", type: "Expense", dotClass: "bg-secondary-container" },
+      { id: "CAT-006", name: "Dining Out", type: "Expense", dotClass: "bg-primary-container" },
+      { id: "CAT-007", name: "Utilities", type: "Expense", dotClass: "bg-outline" },
+      { id: "CAT-008", name: "Transportation", type: "Expense", dotClass: "bg-secondary" },
+      { id: "CAT-009", name: "Healthcare", type: "Expense", dotClass: "bg-error" },
+      { id: "CAT-010", name: "Entertainment", type: "Expense", dotClass: "bg-tertiary" }
+    ];
+
+    let categories = [...initialCategories];
+    let activeFilter = "All";
+
+    const tableBody = document.getElementById("category-table-body");
+    const form = document.getElementById("category-form");
+    const nameInput = document.getElementById("category-name");
+    const typeInput = document.getElementById("category-type");
+    const editIdInput = document.getElementById("edit-category-id");
+    const formTitle = document.getElementById("form-title");
+    const saveBtnLabel = document.getElementById("save-btn-label");
+    const cancelEditBtn = document.getElementById("cancel-edit-btn");
+    const tableCountLabel = document.getElementById("table-count-label");
+    const statIncomeCount = document.getElementById("stat-income-count");
+    const statExpenseCount = document.getElementById("stat-expense-count");
+    const splitRingIncome = document.getElementById("split-ring-income");
+    const splitTotalLabel = document.getElementById("split-total-label");
+    const splitIncomePct = document.getElementById("split-income-pct");
+    const splitExpensePct = document.getElementById("split-expense-pct");
+
+    const segmentButtons = document.querySelectorAll(".type-segment-btn");
+    const filterButtons = document.querySelectorAll(".filter-tab-btn");
+
+    function setSegmentType(type) {
+      typeInput.value = type;
+      segmentButtons.forEach((btn) => {
+        const isSelected = btn.getAttribute("data-type-option") === type;
+        if (isSelected) {
+          btn.classList.add("bg-surface-container-lowest", "text-on-surface", "shadow-sm");
+          btn.classList.remove("text-on-surface-variant");
+        } else {
+          btn.classList.remove("bg-surface-container-lowest", "text-on-surface", "shadow-sm");
+          btn.classList.add("text-on-surface-variant");
+        }
+      });
+    }
+
+    segmentButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setSegmentType(btn.getAttribute("data-type-option"));
+      });
+    });
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.getAttribute("data-filter");
+        filterButtons.forEach((b) => {
+          const isActive = b.getAttribute("data-filter") === activeFilter;
+          if (isActive) {
+            b.classList.add("bg-surface-container-lowest", "text-on-surface", "shadow-sm");
+            b.classList.remove("text-on-surface-variant");
+          } else {
+            b.classList.remove("bg-surface-container-lowest", "text-on-surface", "shadow-sm");
+            b.classList.add("text-on-surface-variant");
+          }
+        });
+        renderTable();
+      });
+    });
+
+    function updateStats() {
+      const incomeCount = categories.filter((c) => c.type === "Income").length;
+      const expenseCount = categories.filter((c) => c.type === "Expense").length;
+      const total = categories.length;
+
+      statIncomeCount.textContent = incomeCount;
+      statExpenseCount.textContent = expenseCount;
+      splitTotalLabel.textContent = total;
+
+      const incPct = total > 0 ? Math.round((incomeCount / total) * 100) : 0;
+      const expPct = total > 0 ? 100 - incPct : 0;
+
+      splitIncomePct.textContent = incPct + "%";
+      splitExpensePct.textContent = expPct + "%";
+      splitRingIncome.setAttribute("stroke-dasharray", `${incPct} ${100 - incPct}`);
+    }
+
+    function renderTable() {
+      const filtered =
+        activeFilter === "All"
+          ? categories
+          : categories.filter((c) => c.type === activeFilter);
+
+      tableCountLabel.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "category" : "categories"}`;
+      tableBody.innerHTML = "";
+
+      if (filtered.length === 0) {
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="4" class="py-space-xl text-center text-on-surface-variant font-body-md text-body-md">
+              No categories found in this view.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      filtered.forEach((cat) => {
+        const isIncome = cat.type === "Income";
+        const badgeClasses = isIncome
+          ? "bg-tertiary-fixed text-on-tertiary-fixed"
+          : "bg-secondary-fixed text-on-secondary-fixed";
+
+        const tr = document.createElement("tr");
+        tr.className = "group hover:bg-surface-container-low/60 transition-colors";
+        tr.innerHTML = `
+          <td class="py-space-md px-space-md rounded-l-lg font-label-md text-label-md text-on-surface-variant tabular-nums">${cat.id}</td>
+          <td class="py-space-md px-space-md">
+            <div class="flex items-center gap-space-sm min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0 ${cat.dotClass}"></span>
+              <span class="font-label-lg text-label-lg text-on-surface truncate">${cat.name}</span>
+            </div>
+          </td>
+          <td class="py-space-md px-space-md">
+            <span class="inline-flex items-center px-space-sm py-space-xs rounded-lg font-label-md text-label-md ${badgeClasses}">
+              ${cat.type}
+            </span>
+          </td>
+          <td class="py-space-md px-space-md rounded-r-lg text-right">
+            <div class="inline-flex items-center justify-end gap-space-xs">
+              <button
+                type="button"
+                data-action="edit"
+                data-id="${cat.id}"
+                aria-label="Edit ${cat.name}"
+                class="p-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+              >
+                <span class="material-symbols-outlined text-[18px]">edit</span>
+              </button>
+              <button
+                type="button"
+                data-action="delete"
+                data-id="${cat.id}"
+                aria-label="Delete ${cat.name}"
+                class="p-space-xs rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors"
+              >
+                <span class="material-symbols-outlined text-[18px]">delete</span>
+              </button>
+            </div>
+          </td>
+        `;
+        tableBody.appendChild(tr);
+      });
+    }
+
+    function resetForm() {
+      editIdInput.value = "";
+      nameInput.value = "";
+      setSegmentType("Expense");
+      formTitle.textContent = "New Category";
+      saveBtnLabel.textContent = "Save Category";
+      cancelEditBtn.classList.add("hidden");
+    }
+
+    cancelEditBtn.addEventListener("click", resetForm);
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = nameInput.value.trim();
+      const type = typeInput.value;
+      const editId = editIdInput.value;
+
+      if (!name) return;
+
+      if (editId) {
+        categories = categories.map((c) =>
+          c.id === editId
+            ? {
+                ...c,
+                name,
+                type,
+                dotClass: type === "Income" ? "bg-tertiary" : "bg-secondary"
+              }
+            : c
+        );
+      } else {
+        const nextNum =
+          categories.reduce((max, c) => {
+            const num = parseInt(c.id.replace("CAT-", ""), 10);
+            return num > max ? num : max;
+          }, 0) + 1;
+        const newId = "CAT-" + String(nextNum).padStart(3, "0");
+        categories.unshift({
+          id: newId,
+          name,
+          type,
+          dotClass: type === "Income" ? "bg-tertiary" : "bg-secondary"
+        });
+      }
+
+      resetForm();
+      updateStats();
+      renderTable();
+    });
+
+    tableBody.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+
+      const action = btn.getAttribute("data-action");
+      const id = btn.getAttribute("data-id");
+
+      if (action === "delete") {
+        categories = categories.filter((c) => c.id !== id);
+        if (editIdInput.value === id) resetForm();
+        updateStats();
+        renderTable();
+      } else if (action === "edit") {
+        const target = categories.find((c) => c.id === id);
+        if (!target) return;
+        editIdInput.value = target.id;
+        nameInput.value = target.name;
+        setSegmentType(target.type);
+        formTitle.textContent = `Edit ${target.id}`;
+        saveBtnLabel.textContent = "Update Category";
+        cancelEditBtn.classList.remove("hidden");
+        nameInput.focus();
+      }
+    });
+
+    updateStats();
+    renderTable();
+  })();
+</script></main></div></body></html>

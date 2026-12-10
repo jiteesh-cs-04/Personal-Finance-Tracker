@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% set active_page = "transactions" %}
+
+{% block title %}Edit Transaction {% endblock %}
+
+{% block content %}
+<section style="max-width: 760px; width: 100%; margin: 0 auto;">
+    <div class="card" style="display: flex; flex-direction: column; gap: 22px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+            <div>
+                <span class="eyebrow">Transactions / Edit</span>
+                <h1 class="headline-md" style="margin-top: 4px;">Edit Transaction</h1>
+                <p class="muted-text" style="margin-top: 4px;">Modify transaction details, accounts, or category.</p>
+            </div>
+            <a href="{{ url_for('transactions') }}" class="btn btn-secondary btn-sm">← Back</a>
+        </div>
+
+        <form method="POST" class="form-grid-tx" id="edit-transaction-form">
+            <div class="col-span-12" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                <span class="form-label strong">Transaction Type</span>
+                <div class="segmented-control" id="tx-type-segmented" role="tablist" aria-label="Transaction Type">
+                    <button type="button" class="segment-btn tx-type-btn {% if transaction['type'] == 'Income' %}active-primary{% endif %}" data-tx-type="Income">Income</button>
+                    <button type="button" class="segment-btn tx-type-btn {% if transaction['type'] == 'Expense' %}active-primary{% endif %}" data-tx-type="Expense">Expense</button>
+                    <button type="button" class="segment-btn tx-type-btn {% if transaction['type'] == 'Transfer' %}active-primary{% endif %}" data-tx-type="Transfer">Transfer</button>
+                </div>
+                <input type="hidden" name="type" id="transaction-type" value="{{ transaction['type'] }}">
+            </div>
+
+            <div class="form-group col-span-4">
+                <label class="form-label strong" for="edit-tx-amount">Amount</label>
+                <div class="input-with-prefix">
+                    <span class="input-prefix">₹</span>
+                    <input class="form-control tabular-nums" id="edit-tx-amount" type="number" name="amount" value="{{ transaction['amount'] }}" step="0.01" required>
+                </div>
+            </div>
+
+            <div class="form-group col-span-4">
+                <label class="form-label strong" for="edit-tx-date">Date</label>
+                <input class="form-control" id="edit-tx-date" type="date" name="date" value="{{ transaction['date'] }}" required>
+            </div>
+
+            <div class="form-group col-span-4">
+                <label class="form-label strong" for="edit-tx-description">Description</label>
+                <input class="form-control" id="edit-tx-description" type="text" name="description" value="{{ transaction['description'] }}">
+            </div>
+
+            <!-- Income / Expense Fields -->
+            <div class="col-span-12 grid-2 {% if transaction['type'] == 'Transfer' %}is-hidden{% endif %}" id="account-category-fields">
+                <div class="form-group">
+                    <label class="form-label strong" for="edit-tx-account">Account</label>
+                    <select class="form-control" id="edit-tx-account" name="account_id">
+                        {% for account in accounts %}
+                            <option value="{{ account['id'] }}" {% if transaction['account_id'] == account['id'] %}selected{% endif %}>
+                                {{ account['name'] }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label strong" for="edit-tx-category">Category</label>
+                    <select class="form-control" id="edit-tx-category" name="category_id">
+                        {% for category in categories %}
+                            <option value="{{ category['id'] }}" {% if transaction['category_id'] == category['id'] %}selected{% endif %}>
+                                {{ category['name'] }} ({{ category['type'] }})
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <!-- Transfer Fields -->
+            <div class="col-span-12 grid-2 {% if transaction['type'] != 'Transfer' %}is-hidden{% endif %}" id="transfer-fields">
+                <div class="form-group">
+                    <label class="form-label strong" for="edit-tx-from-account">From Account</label>
+                    <select class="form-control" id="edit-tx-from-account" name="from_account_id">
+                        {% for account in accounts %}
+                            <option value="{{ account['id'] }}" {% if transaction['from_account_id'] == account['id'] %}selected{% endif %}>
+                                {{ account['name'] }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label strong" for="edit-tx-to-account">To Account</label>
+                    <select class="form-control" id="edit-tx-to-account" name="to_account_id">
+                        {% for account in accounts %}
+                            <option value="{{ account['id'] }}" {% if transaction['to_account_id'] == account['id'] %}selected{% endif %}>
+                                {{ account['name'] }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="col-span-12" style="display: flex; align-items: center; gap: 12px; padding-top: 8px;">
+                <button type="submit" class="btn btn-primary">Update Transaction</button>
+                <a href="{{ url_for('transactions') }}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

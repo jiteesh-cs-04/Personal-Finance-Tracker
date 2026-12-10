@@ -1,0 +1,300 @@
+{% extends "base.html" %}
+{% set active_page = "accounts" %}
+
+{% block title %}Accounts{% endblock %}
+
+{% block content %}
+{% set acc_ns = namespace(total=0, assets=0, liabilities=0, opening=0, bank_cash=0, wallet=0, investment=0) %}
+{% for account in accounts %}
+    {% set bal = account_balances[account['id']] or 0 %}
+    {% set acc_ns.total = acc_ns.total + bal %}
+    {% set acc_ns.opening = acc_ns.opening + (account['opening_balance'] or 0) %}
+    {% if bal >= 0 %}
+        {% set acc_ns.assets = acc_ns.assets + bal %}
+    {% else %}
+        {% set acc_ns.liabilities = acc_ns.liabilities + bal %}
+    {% endif %}
+    {% if account['type'] in ['Bank', 'Cash'] and bal > 0 %}
+        {% set acc_ns.bank_cash = acc_ns.bank_cash + bal %}
+    {% elif account['type'] in ['Wallet', 'Wallet / UPI', 'Wallet/UPI'] and bal > 0 %}
+        {% set acc_ns.wallet = acc_ns.wallet + bal %}
+    {% elif account['type'] == 'Investment' and bal > 0 %}
+        {% set acc_ns.investment = acc_ns.investment + bal %}
+    {% endif %}
+{% endfor %}
+{% set positive_sum = acc_ns.bank_cash + acc_ns.wallet + acc_ns.investment %}
+{% set bank_pct = (acc_ns.bank_cash / positive_sum * 100) if positive_sum > 0 else 0 %}
+{% set wallet_pct = (acc_ns.wallet / positive_sum * 100) if positive_sum > 0 else 0 %}
+{% set inv_pct = (acc_ns.investment / positive_sum * 100) if positive_sum > 0 else 0 %}
+{% set liquid_pct = bank_pct + wallet_pct %}
+{% set net_change = acc_ns.total - acc_ns.opening %}
+
+<!-- Top Summary Strip -->
+<section class="grid-12 stretch">
+    <div class="card col-span-8" style="display: flex; flex-direction: column; justify-content: space-between; gap: 20px; position: relative; overflow: hidden;">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px;">
+            <div>
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+                    <span class="eyebrow">01 / Combined Balance</span>
+                    <span class="badge badge-income">{{ accounts | length }} active {{ "account" if accounts | length == 1 else "accounts" }}</span>
+                </div>
+                <div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;">
+                    <h1 class="headline-lg tabular-nums {% if acc_ns.total < 0 %}text-error{% else %}text-on-surface{% endif %}">
+                        {% if acc_ns.total < 0 %}-{% endif %}₹{{ acc_ns.total | abs_money }}
+                    </h1>
+                    <span class="muted-text">across all connected accounts</span>
+                </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <div style="padding: 8px 14px; border-radius: var(--radius-md); background: var(--surface-container-low); text-align: right;">
+                    <span class="eyebrow" style="display: block; font-size: 10px;">Total Assets</span>
+                    <span class="title-md text-tertiary tabular-nums">₹{{ acc_ns.assets | abs_money }}</span>
+                </div>
+                <div style="padding: 8px 14px; border-radius: var(--radius-md); background: rgba(255, 218, 214, 0.5); text-align: right;">
+                    <span class="eyebrow" style="display: block; font-size: 10px; color: var(--on-error-container);">Liabilities</span>
+                    <span class="title-md text-error tabular-nums">{% if acc_ns.liabilities < 0 %}-{% endif %}₹{{ acc_ns.liabilities | abs_money }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                <span class="muted-text" style="font-weight: 500;">Portfolio Distribution</span>
+                <span class="muted-text tabular-nums">Liquid {{ "%.0f"|format(liquid_pct) }}% · Invested {{ "%.0f"|format(inv_pct) }}%</span>
+            </div>
+            <div class="allocation-bar">
+                <div style="width: {{ '%.1f'|format(bank_pct) }}%; background: var(--primary); height: 100%;"></div>
+                <div style="width: {{ '%.1f'|format(wallet_pct) }}%; background: var(--secondary); height: 100%;"></div>
+                <div style="width: {{ '%.1f'|format(inv_pct) }}%; background: var(--tertiary-container); height: 100%;"></div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 18px; margin-top: 10px;">
+                <span style="display: inline-flex; align-items: center; gap: 6px;" class="muted-text">
+                    <span class="dot-indicator" style="background: var(--primary);"></span> Bank &amp; Cash
+                </span>
+                <span style="display: inline-flex; align-items: center; gap: 6px;" class="muted-text">
+                    <span class="dot-indicator" style="background: var(--secondary);"></span> Wallet / UPI
+                </span>
+                <span style="display: inline-flex; align-items: center; gap: 6px;" class="muted-text">
+                    <span class="dot-indicator" style="background: var(--tertiary-container);"></span> Investments
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-primary col-span-4" style="display: flex; flex-direction: column; justify-content: space-between; gap: 16px;">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between;">
+            <div>
+                <span class="eyebrow" style="color: var(--on-primary-container);">Balance Growth</span>
+                <p class="headline-sm" style="color: var(--on-primary); margin-top: 4px;">Opening vs Current</p>
+            </div>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--on-primary-container)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path>
+                <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path>
+            </svg>
+        </div>
+
+        <div>
+            <div class="headline-lg tabular-nums" style="color: var(--on-primary);">
+                {% if net_change > 0 %}+{% elif net_change < 0 %}-{% endif %}₹{{ net_change | abs_money }}
+            </div>
+            <p style="font-size: 12px; color: var(--on-primary-container); margin-top: 4px;">
+                Net change since opening balances
+            </p>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; background: rgba(15, 118, 110, 0.55); border-radius: var(--radius-md); padding: 10px 14px; font-size: 12px; color: var(--on-primary-container);">
+            <span>Total Opening</span>
+            <span class="tabular-nums" style="font-weight: 600; color: var(--on-primary);">₹{{ acc_ns.opening | abs_money }}</span>
+        </div>
+    </div>
+</section>
+
+<!-- Add Account Form Card -->
+<section class="card">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px;">
+        <div>
+            <span class="eyebrow">02 / Account Setup</span>
+            <h2 class="headline-sm" style="margin-top: 2px;">Add New Account</h2>
+        </div>
+        <p class="muted-text">Track bank accounts, cash, digital wallets, credit cards, and investments in one place.</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('accounts') }}" class="form-grid-accounts" id="account-form">
+        <div class="form-group">
+            <label class="form-label strong" for="account-name">Account Name</label>
+            <input class="form-control" id="account-name" type="text" name="name" placeholder="e.g., HDFC Savings Account" required>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label strong" for="account-type">Account Type</label>
+            <select class="form-control" id="account-type" name="type" required>
+                <option value="Bank">Bank</option>
+                <option value="Cash">Cash</option>
+                <option value="Wallet">Wallet / UPI</option>
+                <option value="Credit Card">Credit Card</option>
+                <option value="Investment">Investment</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label strong" for="opening-balance">Opening Balance</label>
+            <div class="input-with-prefix">
+                <span class="input-prefix">₹</span>
+                <input class="form-control tabular-nums" id="opening-balance" type="number" name="opening_balance" step="0.01" placeholder="0.00" required>
+            </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <button type="submit" class="btn btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <span>Add Account</span>
+            </button>
+            <button type="reset" class="btn btn-secondary">Reset</button>
+        </div>
+    </form>
+</section>
+
+<!-- Connected Accounts Grid -->
+<section style="display: flex; flex-direction: column; gap: 16px;">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+        <div>
+            <span class="eyebrow">03 / Connected Ledgers</span>
+            <h2 class="headline-sm" style="margin-top: 2px;">Your Accounts</h2>
+        </div>
+
+        <div class="filter-pills" id="account-type-filters">
+            <button type="button" class="filter-pill active" data-filter="All">All</button>
+            <button type="button" class="filter-pill" data-filter="Bank">Bank</button>
+            <button type="button" class="filter-pill" data-filter="Cash">Cash</button>
+            <button type="button" class="filter-pill" data-filter="Wallet">Wallet / UPI</button>
+            <button type="button" class="filter-pill" data-filter="Credit Card">Credit Card</button>
+            <button type="button" class="filter-pill" data-filter="Investment">Investment</button>
+        </div>
+    </div>
+
+    {% if accounts %}
+        <div class="grid-3" id="accounts-grid">
+            {% for account in accounts %}
+                {% set current_bal = account_balances[account['id']] %}
+                {% set acc_type = account['type'] %}
+                <article class="card card-hover account-card" data-account-type="{{ acc_type }}" style="display: flex; flex-direction: column; justify-content: space-between; gap: 16px;">
+                    <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;">
+                        <div style="display: flex; align-items: center; gap: 12px; min-width: 0;">
+                            <div class="kpi-icon-box
+                                {% if acc_type == 'Cash' %}kpi-icon-tertiary-fixed
+                                {% elif acc_type in ['Wallet', 'Wallet / UPI', 'Wallet/UPI'] %}kpi-icon-secondary-fixed
+                                {% elif acc_type == 'Credit Card' %}kpi-icon-error
+                                {% elif acc_type == 'Investment' %}badge-investment
+                                {% else %}kpi-icon-primary-fixed{% endif %}" aria-hidden="true">
+                                {% if acc_type == 'Cash' %}
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                                        <circle cx="12" cy="12" r="2"></circle>
+                                        <path d="M6 12h.01M18 12h.01"></path>
+                                    </svg>
+                                {% elif acc_type in ['Wallet', 'Wallet / UPI', 'Wallet/UPI'] %}
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="3" width="7" height="7"></rect>
+                                        <rect x="14" y="3" width="7" height="7"></rect>
+                                        <rect x="3" y="14" width="7" height="7"></rect>
+                                        <path d="M14 14h3v3h-3zM17 17h4v4h-4z"></path>
+                                    </svg>
+                                {% elif acc_type == 'Credit Card' %}
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                                        <line x1="2" y1="10" x2="22" y2="10"></line>
+                                    </svg>
+                                {% elif acc_type == 'Investment' %}
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                                        <polyline points="17 6 23 6 23 12"></polyline>
+                                    </svg>
+                                {% else %}
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M3 21h18"></path>
+                                        <path d="M3 10h18"></path>
+                                        <path d="M5 6l7-3 7 3"></path>
+                                        <path d="M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"></path>
+                                    </svg>
+                                {% endif %}
+                            </div>
+
+                            <div style="min-width: 0;">
+                                <h3 class="title-md" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ account['name'] }}</h3>
+                                <span class="badge
+                                    {% if acc_type == 'Cash' %}badge-income
+                                    {% elif acc_type in ['Wallet', 'Wallet / UPI', 'Wallet/UPI'] %}badge-transfer
+                                    {% elif acc_type == 'Credit Card' %}badge-expense
+                                    {% elif acc_type == 'Investment' %}badge-investment
+                                    {% else %}badge-bank{% endif %}">
+                                    {{ "Wallet / UPI" if acc_type == "Wallet" else acc_type }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; align-items: center; gap: 4px; flex-shrink: 0;">
+                            <a href="{{ url_for('edit_account', account_id=account['id']) }}" class="icon-btn" title="Edit account" aria-label="Edit {{ account['name'] }}">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 20h9"></path>
+                                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                                </svg>
+                            </a>
+                            <form method="POST" action="{{ url_for('delete_account', account_id=account['id']) }}" class="inline-form">
+                                <button type="submit" class="icon-btn danger" title="Delete account" aria-label="Delete {{ account['name'] }}">
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="3 6 5 6 21 6"></polyline>
+                                        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                                        <path d="M10 11v6"></path>
+                                        <path d="M14 11v6"></path>
+                                        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+                                    </svg>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="account-card-balance">
+                        <div>
+                            <span class="eyebrow" style="display: block; font-size: 10px;">Current Balance</span>
+                            <span class="headline-md tabular-nums {% if current_bal < 0 %}text-error{% else %}text-on-surface{% endif %}">
+                                {% if current_bal < 0 %}-{% endif %}₹{{ current_bal | abs_money }}
+                            </span>
+                        </div>
+                        <div class="text-right">
+                            <span class="eyebrow" style="display: block; font-size: 10px;">Opening</span>
+                            <span class="muted-text tabular-nums">
+                                {% if account['opening_balance'] < 0 %}-{% endif %}₹{{ account['opening_balance'] | abs_money }}
+                            </span>
+                        </div>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+
+        <div class="card empty-state is-hidden" id="accounts-filter-empty">
+            <h3 class="title-md">No accounts match this filter</h3>
+            <p class="muted-text">Try selecting a different account type above or add a new account.</p>
+        </div>
+    {% else %}
+        <div class="card empty-state">
+            <h3 class="title-md">No accounts yet</h3>
+            <p class="muted-text">Add your first bank, cash, wallet, or investment account using the form above.</p>
+        </div>
+    {% endif %}
+
+    <div class="info-banner">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <span>
+            <strong style="color: var(--on-surface);">Protected deletion:</strong> Accounts linked to existing transactions cannot be deleted to preserve your financial ledger history.
+        </span>
+    </div>
+</section>
+{% endblock %}

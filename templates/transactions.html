@@ -1,0 +1,306 @@
+{% extends "base.html" %}
+{% set active_page = "transactions" %}
+
+{% block title %}Transactions{% endblock %}
+
+{% block content %}
+{% set tx_ns = namespace(inflow=0, outflow=0) %}
+{% for t in transactions %}
+    {% if t['type'] == 'Income' %}
+        {% set tx_ns.inflow = tx_ns.inflow + (t['amount'] or 0) %}
+    {% elif t['type'] == 'Expense' %}
+        {% set tx_ns.outflow = tx_ns.outflow + (t['amount'] or 0) %}
+    {% endif %}
+{% endfor %}
+{% set net_flow = tx_ns.inflow - tx_ns.outflow %}
+
+<!-- Top Section: Entry Form & Cash Flow Summary -->
+<section class="grid-12">
+    <div class="card col-span-8">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 20px;">
+            <div>
+                <span class="eyebrow">01 / Ledger Entry</span>
+                <h1 class="headline-sm" style="margin-top: 2px;">Add Transaction</h1>
+            </div>
+
+            <div class="segmented-control" id="tx-type-segmented" role="tablist" aria-label="Transaction Type">
+                <button type="button" class="segment-btn tx-type-btn" data-tx-type="Income">Income</button>
+                <button type="button" class="segment-btn tx-type-btn active-primary" data-tx-type="Expense">Expense</button>
+                <button type="button" class="segment-btn tx-type-btn" data-tx-type="Transfer">Transfer</button>
+            </div>
+        </div>
+
+        <form method="POST" action="{{ url_for('transactions') }}" class="form-grid-tx" id="transaction-form">
+            <input type="hidden" name="type" id="transaction-type" value="Expense">
+
+            <div class="form-group col-span-4">
+                <label class="form-label" for="tx-amount">Amount</label>
+                <div class="input-with-prefix">
+                    <span class="input-prefix">₹</span>
+                    <input class="form-control tabular-nums" id="tx-amount" type="number" name="amount" step="0.01" placeholder="0.00" required>
+                </div>
+            </div>
+
+            <div class="form-group col-span-4">
+                <label class="form-label" for="tx-date">Date</label>
+                <input class="form-control" id="tx-date" type="date" name="date" required>
+            </div>
+
+            <div class="form-group col-span-4">
+                <label class="form-label" for="tx-description">Description</label>
+                <input class="form-control" id="tx-description" type="text" name="description" placeholder="Merchant or note">
+            </div>
+
+            <!-- Income / Expense Fields -->
+            <div class="col-span-8 grid-2" id="account-category-fields">
+                <div class="form-group">
+                    <label class="form-label" for="tx-account">Account</label>
+                    <select class="form-control" id="tx-account" name="account_id">
+                        {% for account in accounts %}
+                            <option value="{{ account['id'] }}">{{ account['name'] }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="tx-category">Category</label>
+                    <select class="form-control" id="tx-category" name="category_id">
+                        {% for category in categories %}
+                            <option value="{{ category['id'] }}">{{ category['name'] }} ({{ category['type'] }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <!-- Transfer Fields -->
+            <div class="col-span-8 grid-2 is-hidden" id="transfer-fields">
+                <div class="form-group">
+                    <label class="form-label" for="tx-from-account">From Account</label>
+                    <select class="form-control" id="tx-from-account" name="from_account_id">
+                        {% for account in accounts %}
+                            <option value="{{ account['id'] }}">{{ account['name'] }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="tx-to-account">To Account</label>
+                    <select class="form-control" id="tx-to-account" name="to_account_id">
+                        {% for account in accounts %}
+                            <option value="{{ account['id'] }}">{{ account['name'] }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="col-span-4" style="display: flex; align-items: flex-end;">
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="9 12 11.5 14.5 16 9.5"></polyline>
+                    </svg>
+                    <span>Record Transaction</span>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Net Cash Flow Card -->
+    <div class="card col-span-4" style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;">
+            <div>
+                <span class="eyebrow">All Recorded Ledger</span>
+                <h2 class="title-md" style="margin-top: 2px;">Net Cash Flow</h2>
+            </div>
+            <span class="badge badge-income">{{ transactions | length }} entries</span>
+        </div>
+
+        <div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;">
+            <span class="headline-lg tabular-nums {% if net_flow < 0 %}text-error{% else %}text-on-surface{% endif %}">
+                {% if net_flow > 0 %}+{% elif net_flow < 0 %}-{% endif %}₹{{ net_flow | abs_money }}
+            </span>
+            <span class="muted-text">excludes transfers</span>
+        </div>
+
+        <svg width="100%" height="48" viewBox="0 0 240 56" fill="none" class="text-primary" aria-hidden="true">
+            <path d="M4 44 C 28 40, 42 22, 68 26 C 94 30, 108 14, 136 18 C 164 22, 182 8, 208 12 C 222 14, 232 8, 236 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+            <circle cx="236" cy="6" r="3.5" fill="currentColor"></circle>
+        </svg>
+
+        <div class="grid-2" style="gap: 10px;">
+            <div style="background: var(--surface-container-low); border-radius: var(--radius-md); padding: 10px 12px;">
+                <span class="eyebrow" style="display: block; font-size: 10px;">Inflow</span>
+                <span class="title-md text-tertiary tabular-nums">+₹{{ tx_ns.inflow | abs_money }}</span>
+            </div>
+            <div style="background: var(--surface-container-low); border-radius: var(--radius-md); padding: 10px 12px;">
+                <span class="eyebrow" style="display: block; font-size: 10px;">Outflow</span>
+                <span class="title-md text-error tabular-nums">-₹{{ tx_ns.outflow | abs_money }}</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Filter & Transaction Ledger -->
+<section class="card" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+        <div>
+            <span class="eyebrow">02 / Filter &amp; Search</span>
+            <h2 class="headline-sm" style="margin-top: 2px;">Transaction Ledger</h2>
+        </div>
+
+        <button type="button" class="btn btn-secondary btn-sm" id="clear-filters-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+            </svg>
+            <span>Clear Filters</span>
+        </button>
+    </div>
+
+    <div class="filter-grid-tx">
+        <div class="form-group">
+            <label class="form-label" for="filter-search">Search</label>
+            <input class="form-control" id="filter-search" type="text" placeholder="Description or notes...">
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Date Range</label>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+                <input class="form-control" id="filter-start-date" type="date" style="padding: 0 8px; font-size: 12px;">
+                <input class="form-control" id="filter-end-date" type="date" style="padding: 0 8px; font-size: 12px;">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="filter-category">Category</label>
+            <select class="form-control" id="filter-category">
+                <option value="">All Categories</option>
+                {% for category in categories %}
+                    <option value="{{ category['name'] }}">{{ category['name'] }}</option>
+                {% endfor %}
+                <option value="Internal Transfer">Internal Transfer</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="filter-account">Account</label>
+            <select class="form-control" id="filter-account">
+                <option value="">All Accounts</option>
+                {% for account in accounts %}
+                    <option value="{{ account['name'] }}">{{ account['name'] }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Amount (₹)</label>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+                <input class="form-control tabular-nums" id="filter-min-amount" type="number" step="0.01" placeholder="Min" style="padding: 0 10px; font-size: 12px;">
+                <input class="form-control tabular-nums" id="filter-max-amount" type="number" step="0.01" placeholder="Max" style="padding: 0 10px; font-size: 12px;">
+            </div>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th class="text-right">Amount</th>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Account / From → To</th>
+                    <th>Category</th>
+                    <th class="text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="ledger-tbody">
+                {% for transaction in transactions %}
+                {% set tx_cat = 'Internal Transfer' if transaction['type'] == 'Transfer' else (transaction['category_name'] or '') %}
+                <tr class="tx-row"
+                    data-type="{{ transaction['type'] }}"
+                    data-amount="{{ transaction['amount'] }}"
+                    data-date="{{ transaction['date'] }}"
+                    data-description="{{ (transaction['description'] or '') | lower }}"
+                    data-category="{{ tx_cat }}"
+                    data-account="{{ transaction['account_name'] or '' }}"
+                    data-from-account="{{ transaction['from_account_name'] or '' }}"
+                    data-to-account="{{ transaction['to_account_name'] or '' }}">
+                    <td>
+                        {% if transaction['type'] == 'Income' %}
+                            <span class="badge badge-income">Income</span>
+                        {% elif transaction['type'] == 'Expense' %}
+                            <span class="badge badge-expense">Expense</span>
+                        {% else %}
+                            <span class="badge badge-transfer">Transfer</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-right tabular-nums whitespace-nowrap" style="font-weight: 600;">
+                        {% if transaction['type'] == 'Income' %}
+                            <span class="text-tertiary">+₹{{ transaction['amount'] | abs_money }}</span>
+                        {% elif transaction['type'] == 'Expense' %}
+                            <span class="text-error">-₹{{ transaction['amount'] | abs_money }}</span>
+                        {% else %}
+                            <span class="text-secondary">₹{{ transaction['amount'] | abs_money }}</span>
+                        {% endif %}
+                    </td>
+                    <td class="muted-text tabular-nums whitespace-nowrap">{{ transaction['date'] | short_date }}</td>
+                    <td style="font-weight: 500;">{{ transaction['description'] }}</td>
+                    <td class="whitespace-nowrap">
+                        {% if transaction['type'] == 'Transfer' %}
+                            <span style="font-weight: 500;">{{ transaction['from_account_name'] }} → {{ transaction['to_account_name'] }}</span>
+                        {% else %}
+                            <span class="muted-text">{{ transaction['account_name'] }}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <span class="badge badge-neutral">{{ tx_cat }}</span>
+                    </td>
+                    <td class="text-right whitespace-nowrap">
+                        <div style="display: inline-flex; align-items: center; gap: 4px;">
+                            <a href="{{ url_for('edit_transaction', transaction_id=transaction['id']) }}" class="icon-btn" title="Edit transaction" aria-label="Edit transaction {{ transaction['id'] }}">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 20h9"></path>
+                                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                                </svg>
+                            </a>
+                            <form action="{{ url_for('delete_transaction', transaction_id=transaction['id']) }}" method="POST" class="inline-form">
+                                <button type="submit" class="icon-btn danger" title="Delete transaction" aria-label="Delete transaction {{ transaction['id'] }}">
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="3 6 5 6 21 6"></polyline>
+                                        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                                        <path d="M10 11v6"></path>
+                                        <path d="M14 11v6"></path>
+                                        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+                                    </svg>
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7">
+                        <div class="empty-state">
+                            <p>No transactions recorded yet. Use the form above to record your first entry.</p>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+                <tr id="tx-filter-empty" class="is-hidden">
+                    <td colspan="7">
+                        <div class="empty-state">
+                            <p>No transactions match the current filters.</p>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 4px;">
+        <span class="muted-text tabular-nums" id="tx-count-summary">
+            Showing {{ transactions | length }} of {{ transactions | length }} transactions
+        </span>
+    </div>
+</section>
+{% endblock %}

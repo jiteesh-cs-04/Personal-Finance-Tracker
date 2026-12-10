@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% set active_page = "budgets" %}
+
+{% block title %}Edit Budget {% endblock %}
+
+{% block content %}
+<section style="max-width: 640px; width: 100%; margin: 0 auto;">
+    <div class="card" style="display: flex; flex-direction: column; gap: 20px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+            <div>
+                <span class="eyebrow">Budgets / Edit</span>
+                <h1 class="headline-md" style="margin-top: 4px;">Edit Category Budget</h1>
+                <p class="muted-text" style="margin-top: 4px;">Update monthly spending limit for {{ budget['category_name'] }}.</p>
+            </div>
+            <a href="{{ url_for('budgets', month=budget['month']) }}" class="btn btn-secondary btn-sm">← Back</a>
+        </div>
+
+        <form method="POST" style="display: flex; flex-direction: column; gap: 16px;">
+            <div class="form-group">
+                <label class="form-label strong" for="edit-budget-category">Category</label>
+                <select class="form-control" id="edit-budget-category" name="category_id" required>
+                    {% set cat_list = expense_categories if expense_categories else categories %}
+                    {% for category in cat_list %}
+                        <option value="{{ category['id'] }}" {% if budget['category_id'] == category['id'] %}selected{% endif %}>
+                            {{ category['name'] }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label strong" for="edit-budget-month">Month</label>
+                <input
+                    class="form-control"
+                    id="edit-budget-month"
+                    type="month"
+                    name="month"
+                    value="{{ budget['month'] }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label class="form-label strong" for="edit-budget-limit">Budget Limit</label>
+                <div class="input-with-prefix">
+                    <span class="input-prefix">₹</span>
+                    <input
+                        class="form-control tabular-nums"
+                        id="edit-budget-limit"
+                        type="number"
+                        name="limit_amount"
+                        step="0.01"
+                        min="1"
+                        value="{{ budget['limit_amount'] }}"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 12px; padding-top: 8px;">
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <a href="{{ url_for('budgets', month=budget['month']) }}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,251 @@
+{% extends "base.html" %}
+{% set active_page = "budgets" %}
+
+{% block title %}Budgets {% endblock %}
+
+{% block content %}
+<!-- Monthly Overview Strip -->
+<section class="grid-12 stretch">
+    <div class="card col-span-8" style="display: flex; flex-direction: column; justify-content: space-between; gap: 20px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+            <div>
+                <span class="eyebrow">01 / Monthly Overview</span>
+                <h1 class="headline-md" style="margin-top: 4px;">{{ current_month | long_month }} Budget</h1>
+            </div>
+
+            <div style="display: inline-flex; align-items: center; gap: 8px; background: var(--surface-container-low); padding: 6px 14px; border-radius: var(--radius-full);">
+                <span class="dot-indicator" style="background: {{ 'var(--error)' if overall_pct > 100 else ('var(--secondary)' if overall_pct >= 80 else 'var(--tertiary)') }};"></span>
+                <span class="tabular-nums" style="font-size: 12px; font-weight: 500;">{{ "%.1f"|format(overall_pct) }}% Utilized</span>
+            </div>
+        </div>
+
+        <div class="grid-3">
+            <div style="background: var(--surface-container-low); border-radius: var(--radius-lg); padding: 16px;">
+                <span class="muted-text" style="display: block; font-weight: 500;">Total Monthly Budget</span>
+                <span class="headline-md tabular-nums" style="display: block; margin-top: 6px;">₹{{ total_budget | abs_money }}</span>
+            </div>
+
+            <div style="background: var(--surface-container-low); border-radius: var(--radius-lg); padding: 16px;">
+                <span class="muted-text" style="display: block; font-weight: 500;">Total Actual Spending</span>
+                <span class="headline-md tabular-nums" style="display: block; margin-top: 6px;">₹{{ total_spent | abs_money }}</span>
+            </div>
+
+            <div style="background: {{ 'rgba(255, 218, 214, 0.55)' if total_remaining < 0 else 'rgba(111, 251, 190, 0.4)' }}; border-radius: var(--radius-lg); padding: 16px;">
+                <span class="muted-text" style="display: block; font-weight: 500; color: {{ 'var(--on-error-container)' if total_remaining < 0 else 'var(--on-tertiary-fixed-variant)' }};">Total Remaining</span>
+                <span class="headline-md tabular-nums" style="display: block; margin-top: 6px; color: {{ 'var(--error)' if total_remaining < 0 else 'var(--on-tertiary-fixed)' }};">
+                    {% if total_remaining < 0 %}-{% endif %}₹{{ total_remaining | abs_money }}
+                </span>
+            </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+                <span class="muted-text" style="font-weight: 500;">Overall Monthly Progress</span>
+                <span class="tabular-nums" style="font-size: 13px; font-weight: 500;">{{ "%.1f"|format(overall_pct) }}% of ₹{{ total_budget | abs_money }}</span>
+            </div>
+            <div class="progress-track lg">
+                <div class="progress-fill {% if overall_pct > 100 %}over{% elif overall_pct >= 80 %}near{% else %}within{% endif %}" style="width: {{ '%.1f'|format(overall_bar_width) }}%;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pacing Insight Card -->
+    <div class="card-primary col-span-4" style="display: flex; flex-direction: column; justify-content: space-between; gap: 16px;">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between;">
+            <div>
+                <span class="eyebrow" style="color: var(--on-primary-container);">Pacing Insight</span>
+                <h2 class="headline-sm" style="color: var(--on-primary); margin-top: 4px;">
+                    {% if month_budget_count == 0 %}
+                        No Budgets Set
+                    {% elif over_budget_items %}
+                        Review Needed
+                    {% else %}
+                        On Track for {{ current_month | short_month }}
+                    {% endif %}
+                </h2>
+            </div>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--on-primary-container)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 3v18h18"></path>
+                <path d="M18 9l-5 5-4-4-3 3"></path>
+            </svg>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 18px;">
+            <svg viewBox="0 0 36 36" style="width: 76px; height: 76px; flex-shrink: 0; transform: rotate(-90deg);">
+                <circle cx="18" cy="18" r="15.915" fill="none" stroke="var(--primary-container)" stroke-width="3"></circle>
+                <circle cx="18" cy="18" r="15.915" fill="none" stroke="var(--primary-fixed)" stroke-width="3" stroke-dasharray="{{ '%.1f'|format(overall_bar_width) }}, 100" stroke-linecap="round"></circle>
+            </svg>
+
+            <div style="min-width: 0;">
+                {% if month_budget_count > 0 %}
+                    <p style="font-size: 13px; color: var(--on-primary-container); line-height: 18px;">
+                        {{ within_or_near_count }} of {{ month_budget_count }} {{ "category is" if month_budget_count == 1 else "categories are" }} within or near monthly limits.
+                    </p>
+                    {% if over_budget_items %}
+                        <p style="font-size: 12px; font-weight: 600; color: var(--primary-fixed); margin-top: 6px;">
+                            {{ over_budget_items[0]['category_name'] }}{% if over_budget_items | length > 1 %} (+{{ (over_budget_items | length) - 1 }} more){% endif %} over budget
+                        </p>
+                    {% endif %}
+                {% else %}
+                    <p style="font-size: 13px; color: var(--on-primary-container); line-height: 18px;">
+                        Assign monthly spending caps below to monitor category limits in real time.
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; background: rgba(15, 118, 110, 0.55); border-radius: var(--radius-md); padding: 10px 14px; font-size: 12px; color: var(--on-primary-container);">
+            <span>Configured for {{ current_month | short_month }}</span>
+            <span class="tabular-nums" style="font-weight: 600; color: var(--on-primary);">{{ month_budget_count }} {{ "budget" if month_budget_count == 1 else "budgets" }}</span>
+        </div>
+    </div>
+</section>
+
+<!-- Configure Form & Breakdown Table -->
+<section class="grid-12">
+    <div class="card col-span-4">
+        <div style="margin-bottom: 18px;">
+            <span class="eyebrow">02 / Configure</span>
+            <h2 class="headline-sm" style="margin-top: 2px;">Set Category Budget</h2>
+            <p class="muted-text" style="margin-top: 4px;">Assign a monthly spending limit for an expense category.</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('budgets') }}" style="display: flex; flex-direction: column; gap: 16px;">
+            <div class="form-group">
+                <label class="form-label strong" for="budget-category">Category</label>
+                <select class="form-control" id="budget-category" name="category_id" required>
+                    {% set cat_list = expense_categories if expense_categories else categories %}
+                    {% for category in cat_list %}
+                        <option value="{{ category['id'] }}">{{ category['name'] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label strong" for="budget-month">Month</label>
+                <input class="form-control" id="budget-month" type="month" name="month" value="{{ current_month }}" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label strong" for="budget-limit">Budget Limit</label>
+                <div class="input-with-prefix">
+                    <span class="input-prefix">₹</span>
+                    <input class="form-control tabular-nums" id="budget-limit" type="number" name="limit_amount" min="1" step="0.01" placeholder="5000.00" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 4px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="9 12 11.5 14.5 16 9.5"></polyline>
+                </svg>
+                <span>Set Budget</span>
+            </button>
+        </form>
+    </div>
+
+    <div class="card col-span-8" style="display: flex; flex-direction: column; gap: 18px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+            <div>
+                <span class="eyebrow">03 / Breakdown</span>
+                <h2 class="headline-sm" style="margin-top: 2px;">Category Budgets</h2>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px;">
+                <span class="badge badge-success">Within Budget</span>
+                <span class="badge badge-warning">Near Limit</span>
+                <span class="badge badge-danger">Over Budget</span>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Month</th>
+                        <th class="text-right">Limit</th>
+                        <th class="text-right">Spent</th>
+                        <th class="text-right">Remaining</th>
+                        <th style="min-width: 150px;">Progress</th>
+                        <th>Status</th>
+                        <th class="text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for budget in budgets %}
+                    <tr>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <div class="kpi-icon-box" style="width: 32px; height: 32px; background: var(--surface-container); color: var(--primary);" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 2l4 7H8l4-7z"></path>
+                                        <circle cx="17.5" cy="17.5" r="3.5"></circle>
+                                        <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                                    </svg>
+                                </div>
+                                <span style="font-weight: 600;">{{ budget['category_name'] }}</span>
+                            </div>
+                        </td>
+                        <td class="muted-text whitespace-nowrap">{{ budget['month'] | short_month }}</td>
+                        <td class="text-right tabular-nums whitespace-nowrap">₹{{ budget['limit_amount'] | abs_money }}</td>
+                        <td class="text-right tabular-nums whitespace-nowrap">₹{{ budget['actual'] | abs_money }}</td>
+                        <td class="text-right tabular-nums whitespace-nowrap" style="font-weight: 600;">
+                            <span class="{{ 'text-error' if budget['remaining'] < 0 else 'text-tertiary' }}">
+                                {% if budget['remaining'] < 0 %}-{% endif %}₹{{ budget['remaining'] | abs_money }}
+                            </span>
+                        </td>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <div class="progress-track">
+                                    <div class="progress-fill {% if budget['status'] == 'Over Budget' %}over{% elif budget['status'] == 'Near Limit' %}near{% else %}within{% endif %}" style="width: {{ '%.0f'|format(budget['bar_width']) }}%;"></div>
+                                </div>
+                                <span class="muted-text tabular-nums" style="width: 38px; text-align: right;">{{ "%.0f"|format(budget['pct']) }}%</span>
+                            </div>
+                        </td>
+                        <td class="whitespace-nowrap">
+                            {% if budget['status'] == 'Over Budget' %}
+                                <span class="badge badge-danger">Over Budget</span>
+                            {% elif budget['status'] == 'Near Limit' %}
+                                <span class="badge badge-warning">Near Limit</span>
+                            {% else %}
+                                <span class="badge badge-success">Within Budget</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-right whitespace-nowrap">
+                            <div style="display: inline-flex; align-items: center; gap: 4px;">
+                                <a href="{{ url_for('edit_budget', budget_id=budget['id']) }}" class="icon-btn" title="Edit budget" aria-label="Edit {{ budget['category_name'] }} budget">
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 20h9"></path>
+                                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                                    </svg>
+                                </a>
+                                <form method="POST" action="{{ url_for('delete_budget', budget_id=budget['id']) }}" class="inline-form">
+                                    <button type="submit" class="icon-btn danger" title="Delete budget" aria-label="Delete {{ budget['category_name'] }} budget">
+                                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="3 6 5 6 21 6"></polyline>
+                                            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                                            <path d="M10 11v6"></path>
+                                            <path d="M14 11v6"></path>
+                                            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+                                        </svg>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="8">
+                            <div class="empty-state">
+                                <p>No budgets configured yet. Set a category budget on the left to start tracking spending limits.</p>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

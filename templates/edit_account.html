@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% set active_page = "accounts" %}
+
+{% block title %}Edit Account {% endblock %}
+
+{% block content %}
+<section style="max-width: 640px; width: 100%; margin: 0 auto;">
+    <div class="card" style="display: flex; flex-direction: column; gap: 20px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+            <div>
+                <span class="eyebrow">Accounts / Edit</span>
+                <h1 class="headline-md" style="margin-top: 4px;">Edit Account</h1>
+                <p class="muted-text" style="margin-top: 4px;">Update details or adjust the opening balance for {{ account['name'] }}.</p>
+            </div>
+            <a href="{{ url_for('accounts') }}" class="btn btn-secondary btn-sm">← Back</a>
+        </div>
+
+        <form method="POST" style="display: flex; flex-direction: column; gap: 16px;">
+            <div class="form-group">
+                <label class="form-label strong" for="edit-account-name">Account Name</label>
+                <input
+                    class="form-control"
+                    id="edit-account-name"
+                    type="text"
+                    name="name"
+                    value="{{ account['name'] }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label class="form-label strong" for="edit-account-type">Account Type</label>
+                <select class="form-control" id="edit-account-type" name="type" required>
+                    <option value="Bank" {% if account['type'] == 'Bank' %}selected{% endif %}>Bank</option>
+                    <option value="Cash" {% if account['type'] == 'Cash' %}selected{% endif %}>Cash</option>
+                    <option value="Wallet" {% if account['type'] in ['Wallet', 'Wallet / UPI', 'Wallet/UPI'] %}selected{% endif %}>Wallet / UPI</option>
+                    <option value="Credit Card" {% if account['type'] == 'Credit Card' %}selected{% endif %}>Credit Card</option>
+                    <option value="Investment" {% if account['type'] == 'Investment' %}selected{% endif %}>Investment</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label strong" for="edit-opening-balance">Opening Balance</label>
+                <div class="input-with-prefix">
+                    <span class="input-prefix">₹</span>
+                    <input
+                        class="form-control tabular-nums"
+                        id="edit-opening-balance"
+                        type="number"
+                        name="opening_balance"
+                        step="0.01"
+                        value="{{ account['opening_balance'] }}"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 12px; padding-top: 8px;">
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <a href="{{ url_for('accounts') }}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

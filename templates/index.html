@@ -1,0 +1,345 @@
+{% extends "base.html" %}
+{% set active_page = "dashboard" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<!-- KPI Summary Grid -->
+<section class="grid-4">
+    <div class="card card-hover kpi-card">
+        <div class="kpi-top">
+            <span class="kpi-label">Total Balance</span>
+            <span class="kpi-icon-box kpi-icon-primary-fixed" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path>
+                    <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path>
+                </svg>
+            </span>
+        </div>
+        <div>
+            <div class="kpi-value tabular-nums {% if total_balance < 0 %}text-error{% else %}text-on-surface{% endif %}">
+                {% if total_balance < 0 %}-{% endif %}₹{{ total_balance | abs_money }}
+            </div>
+            <div class="kpi-meta-row">
+                <span class="badge badge-income">Combined Accounts</span>
+                <svg width="64" height="24" viewBox="0 0 64 24" fill="none" class="text-primary" aria-hidden="true">
+                    <path d="M2 20L14 15L26 17L38 10L50 12L62 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <div class="card card-hover kpi-card">
+        <div class="kpi-top">
+            <span class="kpi-label">Monthly Income</span>
+            <span class="kpi-icon-box kpi-icon-tertiary-fixed" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <polyline points="19 12 12 19 5 12"></polyline>
+                </svg>
+            </span>
+        </div>
+        <div>
+            <div class="kpi-value tabular-nums text-tertiary">
+                ₹{{ monthly_income | abs_money }}
+            </div>
+            <div class="kpi-meta-row">
+                <span class="kpi-subtext">{{ current_month | long_month }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card card-hover kpi-card">
+        <div class="kpi-top">
+            <span class="kpi-label">Monthly Expenses</span>
+            <span class="kpi-icon-box kpi-icon-error" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="19" x2="12" y2="5"></line>
+                    <polyline points="5 12 12 5 19 12"></polyline>
+                </svg>
+            </span>
+        </div>
+        <div>
+            <div class="kpi-value tabular-nums text-error">
+                ₹{{ monthly_expenses | abs_money }}
+            </div>
+            <div class="kpi-meta-row">
+                <span class="kpi-subtext tabular-nums">
+                    {% if monthly_income > 0 %}
+                        {{ "%.1f"|format((monthly_expenses / monthly_income) * 100) }}% of monthly income
+                    {% else %}
+                        {{ current_month | short_month }} outflow
+                    {% endif %}
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card card-hover kpi-card">
+        <div class="kpi-top">
+            <span class="kpi-label">Net Cash Flow</span>
+            <span class="kpi-icon-box kpi-icon-primary-container" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M14.5 9.5a3.5 3.5 0 1 0 0 5"></path>
+                    <path d="M9 12h4"></path>
+                </svg>
+            </span>
+        </div>
+        <div>
+            <div class="kpi-value tabular-nums {% if net_cash_flow < 0 %}text-error{% else %}text-primary{% endif %}">
+                {% if net_cash_flow > 0 %}+{% elif net_cash_flow < 0 %}-{% endif %}₹{{ net_cash_flow | abs_money }}
+            </div>
+            <div class="kpi-meta-row">
+                <span class="kpi-subtext tabular-nums">
+                    {% if monthly_income > 0 %}
+                        {{ "%.1f"|format((net_cash_flow / monthly_income) * 100) }}% savings rate
+                    {% else %}
+                        Income minus expenses
+                    {% endif %}
+                </span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Charts Section -->
+<section class="grid-12 stretch">
+    <!-- Spending by Category Donut -->
+    <div class="card col-span-5" style="display: flex; flex-direction: column; gap: 20px;">
+        <div class="card-header" style="margin-bottom: 0;">
+            <h2 class="title-md">Spending by Category</h2>
+            <span class="muted-text">{{ current_month | long_month }}</span>
+        </div>
+
+        {% if category_expenses %}
+            {% set cat_ns = namespace(total=0, offset=0) %}
+            {% for row in category_expenses %}
+                {% set cat_ns.total = cat_ns.total + row['total'] %}
+            {% endfor %}
+            {% set chart_colors = ['#005c55', '#005e3f', '#0058be', '#2170e4', '#4edea3', '#80d5cb'] %}
+
+            <div class="donut-layout">
+                <div class="donut-wrap">
+                    <svg class="donut-svg" viewBox="0 0 100 100" aria-label="Spending by category chart">
+                        <circle cx="50" cy="50" r="38" fill="transparent" stroke="#eff4ff" stroke-width="14"></circle>
+                        {% for row in category_expenses %}
+                            {% set pct = (row['total'] / cat_ns.total) if cat_ns.total > 0 else 0 %}
+                            {% set dash = pct * 238.76 %}
+                            {% set color = chart_colors[loop.index0 % (chart_colors | length)] %}
+                            <circle
+                                cx="50"
+                                cy="50"
+                                r="38"
+                                fill="transparent"
+                                stroke="{{ color }}"
+                                stroke-width="14"
+                                stroke-dasharray="{{ '%.2f'|format(dash) }} 238.76"
+                                stroke-dashoffset="{{ '%.2f'|format(-cat_ns.offset) }}"
+                            ></circle>
+                            {% set cat_ns.offset = cat_ns.offset + dash %}
+                        {% endfor %}
+                    </svg>
+                    <div class="donut-center">
+                        <span class="eyebrow" style="font-size: 10px;">Total</span>
+                        <span class="headline-sm tabular-nums">₹{{ cat_ns.total | abs_money }}</span>
+                    </div>
+                </div>
+
+                <div class="donut-legend">
+                    {% for row in category_expenses %}
+                        {% set pct_val = (row['total'] / cat_ns.total * 100) if cat_ns.total > 0 else 0 %}
+                        {% set color = chart_colors[loop.index0 % (chart_colors | length)] %}
+                        <div class="legend-row">
+                            <div class="legend-left">
+                                <span class="legend-dot" style="background-color: {{ color }};"></span>
+                                <span class="legend-name">{{ row['category_name'] }}</span>
+                            </div>
+                            <div class="legend-right">
+                                <span class="legend-amount tabular-nums">₹{{ row['total'] | abs_money }}</span>
+                                <span class="legend-pct tabular-nums">{{ "%.1f"|format(pct_val) }}%</span>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <p>No expenses recorded for {{ current_month | long_month }}.</p>
+                <a href="{{ url_for('transactions') }}" class="text-link">Add an expense →</a>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Income vs Expenses Bar Chart -->
+    <div class="card col-span-7" style="display: flex; flex-direction: column; justify-content: space-between; gap: 20px;">
+        <div class="card-header" style="margin-bottom: 0; flex-wrap: wrap;">
+            <div>
+                <h2 class="title-md">Income vs Expenses</h2>
+                <span class="muted-text">{{ current_month | long_month }}</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <span style="display: inline-flex; align-items: center; gap: 6px;" class="muted-text">
+                    <span style="width: 10px; height: 10px; border-radius: 3px; background: var(--tertiary); display: inline-block;"></span>
+                    Income
+                </span>
+                <span style="display: inline-flex; align-items: center; gap: 6px;" class="muted-text">
+                    <span style="width: 10px; height: 10px; border-radius: 3px; background: var(--error); display: inline-block;"></span>
+                    Expenses
+                </span>
+            </div>
+        </div>
+
+        {% set ie_ns = namespace(income=0, expense=0) %}
+        {% for row in income_expense %}
+            {% if row['type'] == 'Income' %}
+                {% set ie_ns.income = row['total'] %}
+            {% elif row['type'] == 'Expense' %}
+                {% set ie_ns.expense = row['total'] %}
+            {% endif %}
+        {% endfor %}
+        {% set max_ie = ie_ns.income if ie_ns.income > ie_ns.expense else ie_ns.expense %}
+
+        {% if ie_ns.income > 0 or ie_ns.expense > 0 %}
+            {% set inc_h = (ie_ns.income / max_ie * 82) if max_ie > 0 else 0 %}
+            {% set exp_h = (ie_ns.expense / max_ie * 82) if max_ie > 0 else 0 %}
+            <div class="bar-chart-area">
+                <div class="bar-group">
+                    <div class="bar-pair">
+                        <div class="bar-col">
+                            <span class="bar-value-label tabular-nums text-tertiary">₹{{ ie_ns.income | abs_money }}</span>
+                            <div class="bar-fill income" style="height: {{ '%.1f'|format(inc_h if inc_h > 4 else 4) }}%;" title="Income: ₹{{ ie_ns.income | abs_money }}"></div>
+                        </div>
+                        <div class="bar-col">
+                            <span class="bar-value-label tabular-nums text-error">₹{{ ie_ns.expense | abs_money }}</span>
+                            <div class="bar-fill expense" style="height: {{ '%.1f'|format(exp_h if exp_h > 4 else 4) }}%;" title="Expenses: ₹{{ ie_ns.expense | abs_money }}"></div>
+                        </div>
+                    </div>
+                    <span class="muted-text" style="font-weight: 600; color: var(--on-surface);">{{ current_month | short_month }}</span>
+                </div>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <p>No income or expense activity recorded for {{ current_month | long_month }}.</p>
+                <a href="{{ url_for('transactions') }}" class="text-link">Record a transaction →</a>
+            </div>
+        {% endif %}
+    </div>
+
+    {% if budget_vs_actual %}
+    <!-- Budget vs Actual -->
+    <div class="card col-span-12" style="display: flex; flex-direction: column; gap: 18px;">
+        <div class="card-header" style="margin-bottom: 0; flex-wrap: wrap;">
+            <div>
+                <h2 class="title-md">Budget vs Actual</h2>
+                <span class="muted-text">{{ current_month | long_month }}</span>
+            </div>
+            <a href="{{ url_for('budgets', month=current_month) }}" class="text-link">Manage Budgets →</a>
+        </div>
+
+        <div class="grid-3">
+            {% for item in budget_vs_actual %}
+                {% set pct = (item['actual'] / item['limit_amount'] * 100) if item['limit_amount'] > 0 else 0 %}
+                {% set bar_w = 100 if pct > 100 else pct %}
+                <div class="budget-mini-card">
+                    <div class="budget-mini-row">
+                        <span style="font-weight: 600; color: var(--on-surface);">{{ item['category_name'] }}</span>
+                        {% if pct > 100 %}
+                            <span class="badge badge-danger">Over Budget</span>
+                        {% elif pct >= 80 %}
+                            <span class="badge badge-warning">Near Limit</span>
+                        {% else %}
+                            <span class="badge badge-success">Within Budget</span>
+                        {% endif %}
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill {% if pct > 100 %}over{% elif pct >= 80 %}near{% else %}within{% endif %}" style="width: {{ '%.1f'|format(bar_w) }}%;"></div>
+                    </div>
+                    <div class="budget-mini-row muted-text tabular-nums">
+                        <span class="{% if pct > 100 %}text-error{% endif %}" style="font-weight: 500;">₹{{ item['actual'] | abs_money }} spent</span>
+                        <span>₹{{ item['limit_amount'] | abs_money }} limit</span>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</section>
+
+<!-- Recent Transactions Table -->
+<section class="card" style="display: flex; flex-direction: column; gap: 16px;">
+    <div class="card-header" style="margin-bottom: 0;">
+        <h2 class="title-md">Recent Transactions</h2>
+        <a href="{{ url_for('transactions') }}" class="text-link">
+            <span>View All Transactions</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Category</th>
+                    <th>Account</th>
+                    <th class="text-right">Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for transaction in recent_transactions %}
+                <tr>
+                    <td>
+                        {% if transaction['type'] == 'Income' %}
+                            <span class="badge badge-income">Income</span>
+                        {% elif transaction['type'] == 'Expense' %}
+                            <span class="badge badge-expense">Expense</span>
+                        {% else %}
+                            <span class="badge badge-transfer">Transfer</span>
+                        {% endif %}
+                    </td>
+                    <td class="muted-text tabular-nums whitespace-nowrap">{{ transaction['date'] | short_date }}</td>
+                    <td style="font-weight: 500;">{{ transaction['description'] }}</td>
+                    <td class="muted-text">
+                        {% if transaction['type'] == 'Transfer' %}
+                            —
+                        {% else %}
+                            {{ transaction['category_name'] }}
+                        {% endif %}
+                    </td>
+                    <td class="muted-text whitespace-nowrap">
+                        {% if transaction['type'] == 'Transfer' %}
+                            {{ transaction['from_account_name'] }} → {{ transaction['to_account_name'] }}
+                        {% else %}
+                            {{ transaction['account_name'] }}
+                        {% endif %}
+                    </td>
+                    <td class="text-right tabular-nums whitespace-nowrap" style="font-weight: 600;">
+                        {% if transaction['type'] == 'Income' %}
+                            <span class="text-tertiary">+₹{{ transaction['amount'] | abs_money }}</span>
+                        {% elif transaction['type'] == 'Expense' %}
+                            <span class="text-error">-₹{{ transaction['amount'] | abs_money }}</span>
+                        {% else %}
+                            <span class="text-secondary">₹{{ transaction['amount'] | abs_money }}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6">
+                        <div class="empty-state">
+                            <p>No transactions recorded yet.</p>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
