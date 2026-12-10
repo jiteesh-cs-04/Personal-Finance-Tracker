@@ -123,7 +123,8 @@ class Transaction:
 
         cursor.execute("""
             UPDATE transactions
-            SET amount = ?,
+            SET type = 'Income',
+                amount = ?,
                 date = ?,
                 description = ?,
                 account_id = ?,
@@ -151,7 +152,8 @@ class Transaction:
 
         cursor.execute("""
             UPDATE transactions
-            SET amount = ?,
+            SET type = 'Expense',
+                amount = ?,
                 date = ?,
                 description = ?,
                 account_id = ?,
@@ -180,7 +182,8 @@ class Transaction:
 
         cursor.execute("""
             UPDATE transactions
-            SET amount = ?,
+            SET type = 'Transfer',
+                amount = ?,
                 date = ?,
                 description = ?,
                 account_id = NULL,

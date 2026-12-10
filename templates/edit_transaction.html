@@ -41,7 +41,7 @@
 
             <div class="form-group col-span-4">
                 <label class="form-label strong" for="edit-tx-description">Description</label>
-                <input class="form-control" id="edit-tx-description" type="text" name="description" value="{{ transaction['description'] }}">
+                <input class="form-control" id="edit-tx-description" type="text" name="description" value="{{ transaction['description'] or '' }}">
             </div>
 
             <!-- Income / Expense Fields -->
